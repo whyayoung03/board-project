@@ -1,0 +1,49 @@
+# ===== 백엔드 (Flask API) =====
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: board-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: board-backend
+  template:
+    metadata:
+      labels:
+        app: board-backend
+    spec:
+      containers:
+        - name: backend
+          # GitHub Actions가 빌드할 때마다 아래 태그를 자동으로 바꿔줍니다
+          image: DOCKERHUB_ID/board-backend:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: DB_HOST
+              value: board-db
+            - name: DB_NAME
+              value: board
+            - name: DB_USER
+              value: board
+            - name: DB_PASSWORD
+              value: board1234
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+---
+# 백엔드 Service: 클러스터 안에서 "board-backend" 이름으로 접속 (외부 노출 X)
+apiVersion: v1
+kind: Service
+metadata:
+  name: board-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: board-backend
+  ports:
+    - port: 5000
+      targetPort: 5000

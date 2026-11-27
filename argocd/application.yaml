@@ -1,0 +1,21 @@
+# ArgoCD 화면에서 클릭으로 만들어도 되고, 이 파일로 만들어도 됩니다.
+# 사용법: 아래 repoURL 을 본인 레포 주소로 바꾼 뒤
+#   kubectl apply -f argocd/application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: board
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/GITHUB_ID/board-project.git
+    targetRevision: HEAD
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
