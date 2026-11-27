@@ -16,7 +16,7 @@ spec:
       containers:
         - name: frontend
           # GitHub Actions가 빌드할 때마다 아래 태그를 자동으로 바꿔줍니다
-          image: DOCKERHUB_ID/board-frontend:latest
+          image: young09241/board-frontend:latest
           ports:
             - containerPort: 80
 ---
