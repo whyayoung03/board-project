@@ -16,7 +16,7 @@ spec:
       containers:
         - name: backend
           # GitHub Actions가 빌드할 때마다 아래 태그를 자동으로 바꿔줍니다
-          image: young09241/board-backend:latest
+          image: young09241/board-backend:48848ec
           ports:
             - containerPort: 5000
           env:
